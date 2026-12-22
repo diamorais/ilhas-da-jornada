@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#a9dcff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ilhas">
+<meta name="description" content="Ilhas da Jornada — um jogo aconchegante de missões da vida real.">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Ilhas da Jornada</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="scene">
+    <div id="sceneBg"></div>
+    <div id="actors"></div>
+    <div id="fx"></div>
+  </div>
+
+  <header id="hud">
+    <div class="hud-row">
+      <button class="pill island-pill" data-act="islands">
+        <span class="ip-emoji" id="hudIslandEmoji" data-kicon="map">🗺️</span>
+        <span class="ip-text"><b id="hudIsland">Ilha Aconchego</b><small id="hudTime">--:--</small></span>
+        <span class="chev">⌄</span>
+      </button>
+      <div class="pill stars-pill" data-act="chars"><span data-kicon="star">⭐</span><b id="hudStars">0</b></div>
+      <button class="pill round" data-act="letter" aria-label="Carta"><span data-kicon="letter">💌</span><i class="badge dot hidden" id="letterDot"></i></button>
+      <button class="pill round" data-act="settings" aria-label="Ajustes"><span data-kicon="settings">⚙️</span><i id="syncDot" data-s="off"></i></button>
+    </div>
+    <div class="hud-row">
+      <div class="pill level-pill" data-act="profile">
+        <div class="lv"><b>Nv. <span id="hudLevel">1</span></b><div class="bar"><i id="hudBar"></i></div></div>
+        <div class="hearts" id="hudHearts"></div>
+      </div>
+      <button class="pill ask" data-act="help"><span class="q">?</span>Ajuda</button>
+      <button class="pill round event-btn hidden" id="eventBtn" data-act="event"><span id="eventBtnEmoji">🎄</span><i class="badge dot hidden" id="eventDot"></i></button>
+    </div>
+  </header>
+
+  <section id="questCard">
+    <div class="qc-tabs">
+      <button class="qc-tab" data-act="quests"><span>📔</span>Missão <b id="qcCount">0/0</b></button>
+      <button class="qc-tab alt" data-act="diary"><span>🪞</span>Diário<i class="badge hidden" id="diaryDot">1</i></button>
+      <button class="qc-tab book" data-act="library"><span>📚</span>Livros</button>
+      <button class="qc-collapse" data-act="collapse" aria-label="Recolher">⌄</button>
+    </div>
+    <div class="qc-body" id="qcBody"></div>
+  </section>
+
+  <nav id="dock">
+    <button data-act="explore"><span class="ico" data-kicon="explore">🧭</span><b>Explorar</b></button>
+    <button data-act="quests"><span class="ico" data-kicon="quests">📔</span><b>Missões</b><i class="badge hidden" id="navQuestBadge"></i></button>
+    <button data-act="boxes"><span class="ico" data-kicon="boxes">🎁</span><b>Caixas</b><i class="badge hidden" id="navBoxBadge"></i></button>
+    <button data-act="library"><span class="ico" data-kicon="bag">🎒</span><b>Livros</b></button>
+    <button data-act="outfits"><span class="ico" data-kicon="outfits">👗</span><b>Roupas</b></button>
+    <button class="fly" data-act="islands"><span class="ico" data-kicon="fly">🪽</span><b>Voar</b></button>
+  </nav>
+</div>
+
+<div id="sheet" class="hidden" aria-hidden="true">
+  <div class="sheet-backdrop" data-act="closeSheet"></div>
+  <div class="sheet-panel">
+    <div class="sheet-head"><h2 id="sheetTitle"></h2><button class="x" data-act="closeSheet" aria-label="Fechar">✕</button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+<div id="toasts"></div>
+<canvas id="confetti"></canvas>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="icons.js"></script>
+<script src="sfx.js"></script>
+<script src="chars.js"></script>
+<script src="scene.js"></script>
+<script src="scene3d.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
